@@ -1,0 +1,16 @@
+# Robots.txt for inferexlabs.com
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+# Disallow post-conversion thank-you pages
+Disallow: /blueprint/thank-you
+Disallow: /churn-blueprint/thank-you
+
+# Disallow utility and deprecated paths
+Disallow: /api/
+Disallow: /_next/
+
+# Reference the XML sitemap
+Sitemap: https://inferexlabs.com/sitemap.xml
