@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { config } from "@/lib/config";
+import { escapeHtml, sanitizeHeader } from "@/lib/utils";
 import { promises as fs } from "fs";
 import path from "path";
 
@@ -54,9 +55,18 @@ const EMAIL_TYPO_CORRECTIONS: Record<string, string> = {
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
 const RATE_LIMIT_MAX = 5; // 5 requests per minute per IP
+const RATE_LIMIT_MAX_KEYS = 10000; // bound map size against spoofed-key memory growth
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+
+  // Bound memory: when the map grows past the cap, sweep out expired entries.
+  if (rateLimitMap.size > RATE_LIMIT_MAX_KEYS) {
+    for (const [key, rec] of rateLimitMap) {
+      if (now > rec.resetAt) rateLimitMap.delete(key);
+    }
+  }
+
   const record = rateLimitMap.get(ip);
 
   if (!record || now > record.resetAt) {
@@ -125,34 +135,29 @@ function validate(payload: LeadPayload) {
 
   if (!payload.asset?.trim()) {
     errors.push("Asset identifier is required.");
+  } else if (!/^[A-Za-z0-9_-]{1,64}$/.test(payload.asset)) {
+    // Asset is always a clean slug from our own pages (e.g. "churn_blueprint").
+    // Anything else is malformed/attacker input — silently reject like a bot.
+    return { errors: [], isBot: true };
   }
 
   return { errors, isBot: false };
 }
 
-// Durable storage: write leads to a JSON file as backup
+// Local backup: append each lead as a line of JSONL (see note below re: prod)
 async function persistLead(leadData: Record<string, unknown>) {
   const dataDir = path.join(process.cwd(), "data");
-  const leadsFile = path.join(dataDir, "leads.json");
+  const leadsFile = path.join(dataDir, "leads.jsonl");
 
   try {
-    // Ensure data directory exists
     await fs.mkdir(dataDir, { recursive: true });
 
-    // Read existing leads or start with empty array
-    let leads: Record<string, unknown>[] = [];
-    try {
-      const existing = await fs.readFile(leadsFile, "utf-8");
-      leads = JSON.parse(existing);
-    } catch {
-      // File doesn't exist yet, start fresh
-    }
-
-    // Append new lead
-    leads.push(leadData);
-
-    // Write back
-    await fs.writeFile(leadsFile, JSON.stringify(leads, null, 2), "utf-8");
+    // Append-only JSONL: O(1) per write with no read-modify-write race, instead
+    // of re-parsing and rewriting the entire file on every request. Note: this
+    // is only a local-dev backup — Vercel's filesystem is read-only outside
+    // /tmp, so the durable sink in production is the notification email. Move to
+    // a real store (KV/Postgres) if leads must persist in production.
+    await fs.appendFile(leadsFile, JSON.stringify(leadData) + "\n", "utf-8");
     return true;
   } catch (error) {
     console.error("[LEAD_CAPTURE] Failed to persist lead to file:", error);
@@ -161,9 +166,12 @@ async function persistLead(leadData: Record<string, unknown>) {
 }
 
 export async function POST(request: Request) {
-  // Get client IP for rate limiting
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const ip = forwardedFor?.split(",")[0]?.trim() || "unknown";
+  // Get client IP for rate limiting. Prefer x-real-ip, which Vercel sets to the
+  // trusted client IP; the leftmost x-forwarded-for hop is client-spoofable so
+  // it is only a fallback for non-Vercel/local environments.
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  const forwardedFor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = realIp || forwardedFor || "unknown";
 
   // Rate limit check
   if (!checkRateLimit(ip)) {
@@ -246,18 +254,18 @@ export async function POST(request: Request) {
 
     const html = `
       <h2>New Lead Magnet Download</h2>
-      <p><strong>Email:</strong> ${payload.email}</p>
-      <p><strong>Asset:</strong> ${payload.asset}</p>
-      ${utmInfo ? `<p><strong>UTM Parameters:</strong><br/>${utmInfo.replace(/\n/g, "<br/>")}</p>` : "<p>No UTM parameters</p>"}
-      <p><strong>Timestamp:</strong> ${leadData.timestamp}</p>
-      <p><strong>Submitted from:</strong> ${process.env.SITE_URL}</p>
+      <p><strong>Email:</strong> ${escapeHtml(payload.email)}</p>
+      <p><strong>Asset:</strong> ${escapeHtml(payload.asset)}</p>
+      ${utmInfo ? `<p><strong>UTM Parameters:</strong><br/>${escapeHtml(utmInfo).replace(/\n/g, "<br/>")}</p>` : "<p>No UTM parameters</p>"}
+      <p><strong>Timestamp:</strong> ${escapeHtml(leadData.timestamp)}</p>
+      <p><strong>Submitted from:</strong> ${escapeHtml(process.env.SITE_URL)}</p>
     `;
 
     try {
       await resend.emails.send({
         from: `${config.brandName} <mason@inferexlabs.com>`,
         to: [process.env.CONTACT_TO_EMAIL as string],
-        subject: `New Lead: ${payload.asset} - ${payload.email}`,
+        subject: `New Lead: ${sanitizeHeader(payload.asset, 80)} - ${sanitizeHeader(payload.email, 254)}`,
         text,
         html
       });
