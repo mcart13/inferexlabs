@@ -1,12 +1,14 @@
-# DeskOps marketing site
+# Inferex Labs marketing site
 
-Production-ready, single-page marketing site for DeskOps (AI workflow automation for recruiting agencies).
+Single-page marketing site for Inferex Labs, focused on automation systems for Branson businesses.
 
 ## Requirements
+
 - Node.js 20.9+ (LTS)
 - npm
 
 ## Setup
+
 1. Install dependencies:
    ```bash
    npm install
@@ -23,11 +25,13 @@ Production-ready, single-page marketing site for DeskOps (AI workflow automation
    ```
 
 ## Build
+
 ```bash
 npm run build
 npm run start
 ```
 
 ## Notes
+
 - In production, the contact form is disabled if required email environment variables are missing.
 - In development, missing email variables return a helpful JSON error from the API route.

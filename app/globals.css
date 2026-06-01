@@ -4,50 +4,51 @@
 
 @layer base {
   :root {
-    /* Core - Deep black base */
-    --background: 0 0% 2%;
-    --foreground: 40 20% 95%;
+    /* Core - warm light local-business base */
+    --background: 42 38% 96%;
+    --foreground: 222 35% 13%;
 
-    /* Amber accent - electric, operations feel */
-    --amber: 45 100% 50%;
-    --amber-foreground: 0 0% 5%;
-    --amber-muted: 45 80% 35%;
+    /* Brand accent - calm teal/blue (kept as the `amber` token name for
+       compatibility with existing utility classes; value is teal) */
+    --amber: 190 76% 32%;
+    --amber-foreground: 0 0% 100%;
+    --amber-muted: 190 52% 40%;
 
-    /* Cream - warm contrast */
-    --cream: 40 30% 92%;
-    --cream-foreground: 0 0% 5%;
+    /* Ink - dark text on light surfaces (kept as the `cream` token name) */
+    --cream: 222 35% 13%;
+    --cream-foreground: 42 38% 96%;
 
     /* Surfaces */
-    --surface: 0 0% 6%;
-    --surface-elevated: 0 0% 9%;
+    --surface: 0 0% 100%;
+    --surface-elevated: 42 35% 91%;
 
     /* Muted */
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
+    --muted: 42 27% 90%;
+    --muted-foreground: 218 13% 42%;
 
     /* Borders & inputs */
-    --border: 0 0% 15%;
-    --input: 0 0% 12%;
-    --ring: 45 100% 50%;
+    --border: 40 24% 84%;
+    --input: 0 0% 100%;
+    --ring: 190 76% 32%;
 
     /* Legacy color support */
-    --primary: 40 20% 95%;
-    --primary-foreground: 0 0% 5%;
+    --primary: 222 35% 13%;
+    --primary-foreground: 42 38% 96%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 40 20% 95%;
+    --secondary: 42 27% 90%;
+    --secondary-foreground: 222 35% 13%;
 
-    --accent: 45 100% 50%;
-    --accent-foreground: 0 0% 5%;
+    --accent: 190 76% 32%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
-    --card: 0 0% 6%;
-    --card-foreground: 40 20% 95%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 35% 13%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 40 20% 95%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 35% 13%;
 
     --radius: 0.5rem;
   }
@@ -81,12 +82,12 @@
 }
 
 @layer components {
-  /* Terminal-style borders */
+  /* Panel-style borders */
   .border-terminal {
     border: 1px solid hsl(var(--border));
     box-shadow:
       inset 0 0 0 1px hsl(var(--border)),
-      0 0 0 1px rgba(0, 0, 0, 0.5);
+      0 1px 2px rgba(15, 23, 42, 0.06);
   }
 
   /* Scan line overlay */
@@ -123,19 +124,18 @@
     mix-blend-mode: overlay;
   }
 
-  /* Glow effects */
+  /* Glow effects - soft teal accent */
   .glow-amber {
     box-shadow:
-      0 0 20px hsl(45 100% 50% / 0.15),
-      0 0 40px hsl(45 100% 50% / 0.1),
-      0 0 60px hsl(45 100% 50% / 0.05);
+      0 0 20px hsl(190 76% 32% / 0.18),
+      0 0 40px hsl(190 76% 32% / 0.1),
+      0 0 60px hsl(190 76% 32% / 0.05);
   }
 
   .text-glow-amber {
     text-shadow:
-      0 0 10px hsl(45 100% 50% / 0.5),
-      0 0 20px hsl(45 100% 50% / 0.3),
-      0 0 30px hsl(45 100% 50% / 0.2);
+      0 0 10px hsl(190 76% 32% / 0.35),
+      0 0 20px hsl(190 76% 32% / 0.2);
   }
 
   /* Editorial underline */
@@ -168,8 +168,8 @@
   .card-lift:hover {
     transform: translateY(-4px);
     box-shadow:
-      0 20px 40px -15px rgba(0, 0, 0, 0.5),
-      0 0 30px hsl(45 100% 50% / 0.05);
+      0 18px 36px -18px rgba(15, 23, 42, 0.18),
+      0 0 24px hsl(190 76% 32% / 0.06);
   }
 
   /* ASCII-style decorative border */
@@ -188,9 +188,9 @@
     opacity: 0.3;
   }
 
-  /* Gradient text */
+  /* Gradient text - teal to deeper blue */
   .text-gradient-amber {
-    background: linear-gradient(135deg, hsl(var(--amber)) 0%, hsl(40 100% 70%) 100%);
+    background: linear-gradient(135deg, hsl(var(--amber)) 0%, hsl(205 70% 38%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

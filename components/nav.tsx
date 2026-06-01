@@ -34,8 +34,8 @@ export function Nav() {
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
             <a href="#top" className="flex items-center gap-3 group">
-              <div className="h-8 w-8 bg-amber flex items-center justify-center">
-                <span className="font-mono text-background text-xs font-bold">IX</span>
+              <div className="h-8 w-8 bg-amber rounded-md flex items-center justify-center">
+                <span className="font-mono text-amber-foreground text-xs font-bold">IX</span>
               </div>
               <span className="font-mono text-sm uppercase tracking-widest text-cream hidden sm:block group-hover:text-amber transition-colors">
                 {config.brandName}
@@ -70,8 +70,8 @@ export function Nav() {
             {/* Right side */}
             <div className="flex items-center gap-4">
               {/* Desktop CTA */}
-              <CalButton className="hidden lg:flex items-center gap-2 bg-amber text-background px-5 py-2.5 font-mono text-xs uppercase tracking-wider hover:bg-cream transition-colors group">
-                Book Discovery
+              <CalButton className="hidden lg:flex items-center gap-2 bg-amber text-amber-foreground px-5 py-2.5 rounded-md font-mono text-xs uppercase tracking-wider hover:bg-amber-muted transition-colors group">
+                Book Teardown
                 <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </CalButton>
 
@@ -153,10 +153,10 @@ export function Nav() {
                 {/* Mobile CTA */}
                 <div className="p-6 border-t border-border">
                   <CalButton
-                    className="flex items-center justify-center gap-2 w-full bg-amber text-background py-4 font-mono text-sm uppercase tracking-wider hover:bg-cream transition-colors"
+                    className="flex items-center justify-center gap-2 w-full bg-amber text-amber-foreground py-4 rounded-md font-mono text-sm uppercase tracking-wider hover:bg-amber-muted transition-colors"
                     onClick={() => setOpen(false)}
                   >
-                    Book Discovery
+                    Book Teardown
                     <ArrowUpRight className="h-4 w-4" />
                   </CalButton>
                 </div>

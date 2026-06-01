@@ -1,5 +1,13 @@
 import type { Config } from "tailwindcss";
-const { default: flattenColorPalette } = require("tailwindcss/lib/util/flattenColorPalette");
+// ESM import (package.json is "type": "module", so top-level `require` is not
+// available; the webpack dev CSS pipeline loads this file as native ESM).
+// This internal Tailwind util ships no type declarations.
+// @ts-expect-error - no .d.ts for tailwindcss/lib/util/flattenColorPalette
+import flattenColorPaletteImport from "tailwindcss/lib/util/flattenColorPalette";
+
+const flattenColorPalette =
+  (flattenColorPaletteImport as unknown as { default?: typeof flattenColorPaletteImport })
+    .default ?? flattenColorPaletteImport;
 
 const config: Config = {
   darkMode: ["class"],
@@ -14,18 +22,19 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // Core palette - dramatic, high contrast
+        // Core palette - warm, light, local-business feel
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
 
-        // Primary accent - electric amber (operations/warning feel)
+        // Brand accent - calm teal/blue (token named `amber` for class
+        // compatibility; the underlying value is teal)
         amber: {
           DEFAULT: "hsl(var(--amber))",
           foreground: "hsl(var(--amber-foreground))",
           muted: "hsl(var(--amber-muted))"
         },
 
-        // Cream for contrast elements
+        // Ink - dark text token for light surfaces (named `cream`)
         cream: {
           DEFAULT: "hsl(var(--cream))",
           foreground: "hsl(var(--cream-foreground))"
@@ -84,10 +93,20 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"]
       },
       fontSize: {
-        // Dramatic scale for editorial feel
-        "display-xl": ["clamp(4rem, 12vw, 10rem)", { lineHeight: "0.9", letterSpacing: "-0.03em" }],
-        display: ["clamp(3rem, 8vw, 6rem)", { lineHeight: "0.95", letterSpacing: "-0.02em" }],
-        headline: ["clamp(2rem, 5vw, 3.5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }]
+        // Display scale tuned for Fraunces: medium weight + tight tracking for
+        // warm, confident headlines (the old thin serif looked weak at size).
+        "display-xl": [
+          "clamp(3.5rem, 9.5vw, 7.75rem)",
+          { lineHeight: "0.95", letterSpacing: "-0.025em", fontWeight: "500" }
+        ],
+        display: [
+          "clamp(3rem, 8vw, 6rem)",
+          { lineHeight: "1", letterSpacing: "-0.02em", fontWeight: "500" }
+        ],
+        headline: [
+          "clamp(2rem, 5vw, 3.5rem)",
+          { lineHeight: "1.1", letterSpacing: "-0.015em", fontWeight: "500" }
+        ]
       },
       animation: {
         "fade-in": "fade-in 0.6s ease-out forwards",

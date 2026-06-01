@@ -6,28 +6,27 @@ import { SendIcon, CheckIcon, CheckedIcon } from "@/components/ui/animated-icons
 
 const steps = [
   {
-    week: "Week 1",
-    title: "Discovery & Roadmap",
+    title: "Free Workflow Teardown",
     description:
-      "Deep dive into your operations. We map processes, identify AI opportunities, and build a prioritized roadmap based on ROI potential.",
-    details: ["Stakeholder interviews", "Data audit", "Opportunity scoring"],
-    status: "discovery"
+      "We review where inquiries, admin tasks, or handoffs are getting dropped and pick one workflow worth fixing.",
+    details: ["20-minute call", "One workflow", "Clear recommendation"]
   },
   {
-    week: "Weeks 2-3",
-    title: "Pilot Development",
-    description:
-      "We build and deploy a working pilot that demonstrates value. Real data, real integration with your systems.",
-    details: ["Model development", "Integration work", "Testing & validation"],
-    status: "build"
+    title: "Fixed-Scope Setup",
+    description: "I build the smallest useful system: capture, automate, notify, and track.",
+    details: ["5–10 business days", "Simple tools", "No bloated app"]
   },
   {
-    week: "Week 4",
-    title: "Launch & Handoff",
+    title: "Test & Train",
     description:
-      "Production deployment with monitoring, documentation, and team training. You own the solution.",
-    details: ["Production deploy", "Dashboard setup", "Team training"],
-    status: "deliver"
+      "We test it with real inquiries or admin tasks, adjust the workflow, and document how to use it.",
+    details: ["Real scenarios", "Owner review", "Team handoff"]
+  },
+  {
+    title: "Monthly Tune-Up",
+    description:
+      "If it is useful, I monitor it, make small improvements, and quote new workflows separately.",
+    details: ["Maintenance", "Small fixes", "Optional expansion"]
   }
 ];
 
@@ -36,9 +35,9 @@ export function Sprint() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   return (
-    <div ref={sectionRef} className="relative py-32 bg-surface">
+    <div ref={sectionRef} className="relative py-32 bg-surface-elevated">
       {/* Background */}
-      <div className="absolute inset-0 bg-dots opacity-30" />
+      <div className="absolute inset-0 bg-dots opacity-40" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Header */}
@@ -49,8 +48,8 @@ export function Sprint() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-4 mb-6"
           >
-            <div className="h-10 w-10 bg-amber flex items-center justify-center">
-              <SendIcon size={16} color="hsl(0 0% 2%)" />
+            <div className="h-10 w-10 bg-amber rounded-md flex items-center justify-center">
+              <SendIcon size={16} color="hsl(0 0% 100%)" />
             </div>
             <span className="font-mono text-xs uppercase tracking-widest text-amber">
               The Process
@@ -63,7 +62,7 @@ export function Sprint() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-serif text-headline text-cream mb-4"
           >
-            Pilot to production in 4 weeks.
+            One useful workflow installed first.
           </motion.h2>
 
           <motion.p
@@ -72,8 +71,8 @@ export function Sprint() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-muted-foreground"
           >
-            No indefinite consulting. We build, test, and deploy working AI solutions with clear
-            deliverables at each phase.
+            No giant software project. We start with one workflow that is costing time, leads, or
+            follow-up quality, then build only what is needed.
           </motion.p>
         </div>
 
@@ -85,7 +84,7 @@ export function Sprint() {
           <div className="space-y-12">
             {steps.map((step, i) => (
               <motion.div
-                key={step.week}
+                key={step.title}
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
@@ -95,7 +94,7 @@ export function Sprint() {
               >
                 {/* Timeline node */}
                 <div className="absolute left-0 md:left-1/2 top-0 md:-translate-x-1/2 z-10">
-                  <div className="h-10 w-10 bg-background border-2 border-amber flex items-center justify-center font-mono text-sm text-amber">
+                  <div className="h-10 w-10 bg-background border-2 border-amber rounded-md flex items-center justify-center font-mono text-sm text-amber">
                     {String(i + 1).padStart(2, "0")}
                   </div>
                 </div>
@@ -107,20 +106,10 @@ export function Sprint() {
                   }`}
                 >
                   <div
-                    className={`bg-background border border-border p-8 hover:border-amber/30 transition-colors ${
+                    className={`bg-surface border border-border rounded-lg p-8 hover:border-amber/30 transition-colors ${
                       i % 2 === 0 ? "" : "md:direction-ltr"
                     }`}
                   >
-                    <div
-                      className={`flex items-center gap-3 mb-4 ${
-                        i % 2 === 0 ? "md:justify-end" : ""
-                      }`}
-                    >
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-amber">
-                        {step.week}
-                      </span>
-                    </div>
-
                     <h3 className="font-serif text-2xl text-cream mb-3">{step.title}</h3>
 
                     <p className="text-muted-foreground mb-6 leading-relaxed">{step.description}</p>
@@ -129,7 +118,7 @@ export function Sprint() {
                       {step.details.map((detail) => (
                         <span
                           key={detail}
-                          className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
+                          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
                         >
                           <CheckIcon size={12} className="text-amber" />
                           {detail}
@@ -150,13 +139,13 @@ export function Sprint() {
             className="relative mt-12"
           >
             <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2">
-              <div className="h-10 w-10 bg-amber flex items-center justify-center">
-                <CheckedIcon size={20} color="hsl(0 0% 2%)" strokeWidth={2.5} />
+              <div className="h-10 w-10 bg-amber rounded-md flex items-center justify-center">
+                <CheckedIcon size={20} color="hsl(0 0% 100%)" strokeWidth={2.5} />
               </div>
             </div>
             <div className="pl-16 md:pl-0 md:text-center pt-2 md:pt-12">
               <span className="font-mono text-sm uppercase tracking-wider text-amber">
-                Production Ready
+                Workflow Live
               </span>
             </div>
           </motion.div>

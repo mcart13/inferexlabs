@@ -17,7 +17,7 @@ export default function Icon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#FBBF24",
+        backgroundColor: "#147B90",
         borderRadius: "4px"
       }}
     >
@@ -26,7 +26,7 @@ export default function Icon() {
           fontSize: "20px",
           fontWeight: 700,
           fontFamily: "monospace",
-          color: "#050505",
+          color: "#FFFFFF",
           letterSpacing: "-0.02em"
         }}
       >

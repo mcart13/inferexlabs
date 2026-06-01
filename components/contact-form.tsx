@@ -14,7 +14,9 @@ interface FormState {
   name: string;
   email: string;
   company: string;
-  ats: string;
+  businessType: string;
+  currentTools: string;
+  leadSources: string;
   message: string;
 }
 
@@ -22,7 +24,9 @@ const initialState: FormState = {
   name: "",
   email: "",
   company: "",
-  ats: "",
+  businessType: "",
+  currentTools: "",
+  leadSources: "",
   message: ""
 };
 
@@ -45,8 +49,7 @@ export function ContactForm({ disabled, disabledReason }: ContactFormProps) {
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       next.email = "Valid email is required";
     }
-    if (!form.company.trim()) next.company = "Company is required";
-    if (!form.ats.trim()) next.ats = "ATS is required";
+    if (!form.company.trim()) next.company = "Business name is required";
     if (form.message.trim().length < 10) next.message = "Please provide more detail";
     return next;
   };
@@ -91,14 +94,14 @@ export function ContactForm({ disabled, disabledReason }: ContactFormProps) {
   };
 
   const inputClasses =
-    "flex h-12 w-full bg-background border border-border px-4 py-3 text-sm text-cream placeholder:text-muted-foreground focus:outline-none focus:border-amber/50 focus:ring-1 focus:ring-amber/50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors font-mono";
+    "flex h-12 w-full bg-input border border-border rounded-md px-4 py-3 text-sm text-cream placeholder:text-muted-foreground focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber disabled:cursor-not-allowed disabled:opacity-50 transition-colors";
 
-  const labelClasses = "font-mono text-[10px] uppercase tracking-widest text-muted-foreground";
+  const labelClasses = "text-xs font-medium uppercase tracking-wider text-muted-foreground";
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {disabled && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 text-sm text-red-400 font-mono">
+        <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-md text-sm text-red-600">
           {disabledReason ?? "Email configuration missing."}
         </div>
       )}
@@ -114,7 +117,7 @@ export function ContactForm({ disabled, disabledReason }: ContactFormProps) {
             disabled={disabled}
             placeholder="Jane Doe"
           />
-          {errors.name && <p className="text-xs text-red-400 font-mono">{errors.name}</p>}
+          {errors.name && <p className="text-xs text-red-600">{errors.name}</p>}
         </div>
 
         <div className="space-y-2">
@@ -125,37 +128,62 @@ export function ContactForm({ disabled, disabledReason }: ContactFormProps) {
             onChange={(e) => onChange("email", e.target.value)}
             className={cn(inputClasses, errors.email && "border-red-500 focus:border-red-500")}
             disabled={disabled}
-            placeholder="jane@company.com"
+            placeholder="jane@business.com"
           />
-          {errors.email && <p className="text-xs text-red-400 font-mono">{errors.email}</p>}
+          {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
         </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <label className={labelClasses}>Company</label>
+          <label className={labelClasses}>Business Name</label>
           <input
             type="text"
             value={form.company}
             onChange={(e) => onChange("company", e.target.value)}
             className={cn(inputClasses, errors.company && "border-red-500 focus:border-red-500")}
             disabled={disabled}
-            placeholder="Acme Corp"
+            placeholder="Branson Cabin Co."
           />
-          {errors.company && <p className="text-xs text-red-400 font-mono">{errors.company}</p>}
+          {errors.company && <p className="text-xs text-red-600">{errors.company}</p>}
         </div>
 
         <div className="space-y-2">
-          <label className={labelClasses}>Stack (CRM / ERP / Data warehouse)</label>
+          <label className={labelClasses}>Business Type</label>
           <input
             type="text"
-            value={form.ats}
-            onChange={(e) => onChange("ats", e.target.value)}
-            className={cn(inputClasses, errors.ats && "border-red-500 focus:border-red-500")}
+            value={form.businessType}
+            onChange={(e) => onChange("businessType", e.target.value)}
+            className={inputClasses}
             disabled={disabled}
-            placeholder="Salesforce, NetSuite, Snowflake, etc."
+            placeholder="Cabins, attraction, restaurant, rental, service business..."
           />
-          {errors.ats && <p className="text-xs text-red-400 font-mono">{errors.ats}</p>}
+        </div>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="space-y-2">
+          <label className={labelClasses}>Current Tools</label>
+          <input
+            type="text"
+            value={form.currentTools}
+            onChange={(e) => onChange("currentTools", e.target.value)}
+            className={inputClasses}
+            disabled={disabled}
+            placeholder="Google Sheets, Gmail, Facebook, Square, FareHarbor, OwnerRez, etc."
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className={labelClasses}>Lead Sources</label>
+          <input
+            type="text"
+            value={form.leadSources}
+            onChange={(e) => onChange("leadSources", e.target.value)}
+            className={inputClasses}
+            disabled={disabled}
+            placeholder="Calls, website forms, Facebook, email, texts..."
+          />
         </div>
       </div>
 
@@ -165,31 +193,31 @@ export function ContactForm({ disabled, disabledReason }: ContactFormProps) {
           value={form.message}
           onChange={(e) => onChange("message", e.target.value)}
           className={cn(
-            "flex min-h-[120px] w-full bg-background border border-border px-4 py-3 text-sm text-cream placeholder:text-muted-foreground focus:outline-none focus:border-amber/50 focus:ring-1 focus:ring-amber/50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors font-mono resize-none",
+            "flex min-h-[120px] w-full bg-input border border-border rounded-md px-4 py-3 text-sm text-cream placeholder:text-muted-foreground focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-none",
             errors.message && "border-red-500 focus:border-red-500"
           )}
           disabled={disabled}
-          placeholder="We're looking to automate..."
+          placeholder="What gets missed, repeated, or manually followed up?"
         />
-        {errors.message && <p className="text-xs text-red-400 font-mono">{errors.message}</p>}
+        {errors.message && <p className="text-xs text-red-600">{errors.message}</p>}
       </div>
 
       {status === "error" && serverError && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 text-sm text-red-400 font-mono">
+        <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-md text-sm text-red-600">
           {serverError}
         </div>
       )}
 
       {status === "success" && (
-        <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 text-sm text-emerald-400 font-mono flex items-center gap-2">
+        <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-md text-sm text-emerald-700 flex items-center gap-2">
           <Check className="h-4 w-4" />
-          Request sent! We'll get back to you shortly.
+          Request sent! I&apos;ll get back to you shortly.
         </div>
       )}
 
       <Button
         type="submit"
-        className="w-full h-12 bg-amber text-background hover:bg-cream font-mono text-xs uppercase tracking-wider rounded-none border-0 transition-colors"
+        className="w-full h-12 bg-amber text-amber-foreground hover:bg-amber-muted text-sm rounded-md border-0 transition-colors"
         disabled={disabled || status === "sending"}
       >
         {status === "sending" ? (
@@ -199,7 +227,7 @@ export function ContactForm({ disabled, disabledReason }: ContactFormProps) {
           </>
         ) : (
           <>
-            Send Request
+            Request Teardown
             <ArrowRight className="ml-2 h-4 w-4" />
           </>
         )}

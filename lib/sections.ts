@@ -1,7 +1,7 @@
 export const sectionIds = {
   workflows: "workflows",
   sprint: "sprint",
-  testimonials: "testimonials",
+  proof: "proof",
   security: "security",
   pricing: "pricing",
   faq: "faq",
@@ -11,9 +11,9 @@ export const sectionIds = {
 export type SectionId = (typeof sectionIds)[keyof typeof sectionIds];
 
 export const sections = [
-  { id: sectionIds.workflows, label: "Solutions" },
+  { id: sectionIds.workflows, label: "Services" },
   { id: sectionIds.sprint, label: "Process" },
-  { id: sectionIds.testimonials, label: "Results" },
+  { id: sectionIds.proof, label: "Proof" },
   { id: sectionIds.security, label: "Security" },
   { id: sectionIds.pricing, label: "Pricing" },
   { id: sectionIds.faq, label: "FAQ" },

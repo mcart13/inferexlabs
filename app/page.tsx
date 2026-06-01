@@ -4,11 +4,11 @@ import { Faq } from "@/components/faq";
 import { faqData } from "@/lib/faq-data";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
+import { LocalProof } from "@/components/local-proof";
 import { Nav } from "@/components/nav";
 import { Pricing } from "@/components/pricing";
 import { Security } from "@/components/security";
 import { Sprint } from "@/components/sprint";
-import { Testimonials } from "@/components/testimonials";
 import { Workflows } from "@/components/workflows";
 import { config } from "@/lib/config";
 import { sectionIds } from "@/lib/sections";
@@ -29,10 +29,9 @@ export default function HomePage() {
     description: config.valueProp,
     slogan: config.tagline,
     areaServed: config.location,
-    foundingDate: "2024",
     founder: {
       "@type": "Person",
-      name: "Mason Hall",
+      name: "Mason",
       jobTitle: "Founder"
     }
   };
@@ -41,7 +40,7 @@ export default function HomePage() {
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "AI Implementation Services",
+    serviceType: "Business Process Automation",
     provider: {
       "@type": "Organization",
       name: config.brandName,
@@ -49,9 +48,13 @@ export default function HomePage() {
     },
     audience: {
       "@type": "BusinessAudience",
-      audienceType: "Mid-market B2B SaaS, Healthcare, and Finance companies"
+      audienceType:
+        "Branson, Missouri local businesses including lodging and property managers, attractions, rentals and tours, restaurants and events, and local service businesses"
     },
-    areaServed: config.location,
+    areaServed: {
+      "@type": "City",
+      name: "Branson, Missouri"
+    },
     description: config.valueProp
   };
 
@@ -74,9 +77,8 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `${config.brandName} — ${config.tagline}`,
-    description: config.valueProp,
+    description: config.metaDescription,
     url: config.siteUrl,
-    datePublished: "2024-10-01",
     dateModified: new Date().toISOString().split("T")[0],
     author: {
       "@type": "Organization",
@@ -114,47 +116,47 @@ export default function HomePage() {
 
         {/* SEO metadata section - screen reader accessible, visually hidden */}
         <div className="sr-only" aria-hidden="false">
-          <h1>Inferex Labs — AI Implementation Services for Mid-Market Companies</h1>
+          <h1>Inferex Labs — Automation Systems for Branson Businesses</h1>
           <p>
-            Inferex Labs is defined as an AI implementation agency that delivers measurable ROI
-            through document processing, workflow automation, and predictive analytics. Simply put,
-            we integrate AI into your operations to solve high-value business problems.
+            Inferex Labs builds simple automation systems for Branson, Missouri businesses. We help
+            local owners capture missed inquiries, follow up faster, reduce repetitive admin work,
+            and stop dropping good leads across calls, web forms, texts, email, and Facebook
+            messages.
           </p>
-          <h2>AI Solutions Overview</h2>
+          <h2>Who this is for</h2>
           <p>
-            Our AI implementation services help companies achieve 10x faster document processing and
-            reduce manual data handling by 80%. According to our client data, most pilots show
-            measurable impact within 4 weeks.
+            Built for Branson lodging and property managers, attractions, rentals and tours,
+            restaurants and events, and local service businesses that lose time or revenue when
+            follow-up is slow.
           </p>
-          <h2>Pricing and Engagement Models</h2>
+          <h2>Packages and Pricing</h2>
           <table>
             <thead>
               <tr>
-                <th>Service</th>
+                <th>Package</th>
                 <th>Timeline</th>
-                <th>Investment</th>
+                <th>Setup</th>
+                <th>Monthly</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>AI Opportunity Audit</td>
-                <td>1 week</td>
-                <td>$5,000</td>
+                <td>Missed Inquiry Recovery</td>
+                <td>5–7 business days</td>
+                <td>$750</td>
+                <td>$199/mo</td>
               </tr>
               <tr>
-                <td>Strategic AI Pilot</td>
-                <td>4-6 weeks</td>
-                <td>$10,000</td>
+                <td>Workflow Fix</td>
+                <td>10 business days</td>
+                <td>$1,500</td>
+                <td>$350/mo</td>
               </tr>
               <tr>
-                <td>Implementation Retainer</td>
-                <td>Monthly</td>
-                <td>$8,000/mo</td>
-              </tr>
-              <tr>
-                <td>Growth Retainer</td>
-                <td>Monthly</td>
-                <td>$15,000/mo</td>
+                <td>Ops System</td>
+                <td>2–3 weeks</td>
+                <td>$3,500</td>
+                <td>$750/mo</td>
               </tr>
             </tbody>
           </table>
@@ -167,7 +169,7 @@ export default function HomePage() {
             ))}
           </ul>
           <p>
-            <span rel="author">Published by Inferex Labs</span>
+            <span rel="author">Published by Inferex Labs — Branson, Missouri</span>
           </p>
         </div>
 
@@ -181,8 +183,8 @@ export default function HomePage() {
           <Sprint />
         </section>
 
-        <section id={sectionIds.testimonials}>
-          <Testimonials />
+        <section id={sectionIds.proof}>
+          <LocalProof />
         </section>
 
         <section id={sectionIds.security}>

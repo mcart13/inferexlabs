@@ -1,6 +1,7 @@
 "use client";
 
 import { config } from "@/lib/config";
+import { sections } from "@/lib/sections";
 import { ArrowUpRight } from "lucide-react";
 import { CalButton } from "@/components/ui/cal-button";
 
@@ -8,15 +9,15 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-background">
+    <footer className="border-t border-border bg-surface-elevated">
       <div className="max-w-7xl mx-auto px-6">
         {/* Main footer content */}
         <div className="py-16 grid gap-12 md:grid-cols-12">
           {/* Brand column */}
           <div className="md:col-span-4">
             <a href="#top" className="flex items-center gap-3 mb-6 group">
-              <div className="h-10 w-10 bg-amber flex items-center justify-center">
-                <span className="font-mono text-background text-xs font-bold">IX</span>
+              <div className="h-10 w-10 bg-amber rounded-md flex items-center justify-center">
+                <span className="font-mono text-amber-foreground text-xs font-bold">IX</span>
               </div>
               <span className="font-mono text-sm uppercase tracking-widest text-cream group-hover:text-amber transition-colors">
                 {config.brandName}
@@ -33,18 +34,16 @@ export function Footer() {
               Navigation
             </h4>
             <ul className="space-y-3">
-              {["Solutions", "Process", "Results", "Security", "Pricing", "FAQ", "Contact"].map(
-                (item) => (
-                  <li key={item}>
-                    <a
-                      href={`#${item.toLowerCase()}`}
-                      className="text-sm text-cream/70 hover:text-amber transition-colors"
-                    >
-                      {item}
-                    </a>
-                  </li>
-                )
-              )}
+              {sections.map((section) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className="text-sm text-cream/70 hover:text-amber transition-colors"
+                  >
+                    {section.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -64,7 +63,7 @@ export function Footer() {
               </li>
               <li>
                 <CalButton className="text-sm text-cream/70 hover:text-amber transition-colors inline-flex items-center gap-1">
-                  Book a Call
+                  Book a Teardown
                   <ArrowUpRight className="h-3 w-3" />
                 </CalButton>
               </li>
@@ -78,13 +77,11 @@ export function Footer() {
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="#" className="text-sm text-cream/70 hover:text-amber transition-colors">
+                <a
+                  href="/privacy"
+                  className="text-sm text-cream/70 hover:text-amber transition-colors"
+                >
                   Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-sm text-cream/70 hover:text-amber transition-colors">
-                  Terms of Service
                 </a>
               </li>
             </ul>
@@ -100,8 +97,8 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-mono text-xs text-muted-foreground">All systems operational</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="font-mono text-xs text-muted-foreground">Branson, Missouri</span>
           </div>
         </div>
       </div>

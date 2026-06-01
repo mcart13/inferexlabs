@@ -12,7 +12,7 @@ export async function GET() {
         flexDirection: "column",
         alignItems: "flex-start",
         justifyContent: "space-between",
-        backgroundColor: "#050505",
+        backgroundColor: "#F9F6F1",
         padding: "60px 80px",
         fontFamily: "system-ui, sans-serif"
       }}
@@ -29,7 +29,8 @@ export async function GET() {
           style={{
             width: "56px",
             height: "56px",
-            backgroundColor: "#FBBF24",
+            backgroundColor: "#147B90",
+            borderRadius: "8px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center"
@@ -37,7 +38,7 @@ export async function GET() {
         >
           <span
             style={{
-              color: "#050505",
+              color: "#FFFFFF",
               fontSize: "24px",
               fontWeight: 700,
               fontFamily: "monospace"
@@ -48,7 +49,7 @@ export async function GET() {
         </div>
         <span
           style={{
-            color: "#fafaf9",
+            color: "#161D2D",
             fontSize: "24px",
             fontFamily: "monospace",
             textTransform: "uppercase",
@@ -65,48 +66,48 @@ export async function GET() {
           display: "flex",
           flexDirection: "column",
           gap: "24px",
-          maxWidth: "900px"
+          maxWidth: "940px"
         }}
       >
         <h1
           style={{
-            color: "#fafaf9",
-            fontSize: "80px",
-            fontWeight: 400,
+            color: "#161D2D",
+            fontSize: "78px",
+            fontWeight: 500,
             lineHeight: 1.0,
             margin: 0,
             fontFamily: "Georgia, serif"
           }}
         >
-          AI that
+          More bookings.
           <br />
-          <span style={{ color: "#FBBF24" }}>moves the needle.</span>
+          <span style={{ color: "#147B90" }}>Less follow-up chaos.</span>
         </h1>
         <p
           style={{
-            color: "#a1a1aa",
+            color: "#5D6779",
             fontSize: "28px",
             margin: 0,
             lineHeight: 1.4,
-            maxWidth: "700px"
+            maxWidth: "760px"
           }}
         >
-          We integrate AI into your operations to solve high-value business problems. Not science
-          projects. Real ROI.
+          Simple automation systems for Branson businesses that capture missed inquiries, speed up
+          follow-up, and reduce repetitive admin work.
         </p>
       </div>
 
-      {/* Bottom: Services */}
+      {/* Bottom: Value points */}
       <div
         style={{
           display: "flex",
           gap: "48px",
-          borderTop: "1px solid #27272a",
+          borderTop: "1px solid #E2DACE",
           paddingTop: "32px",
           width: "100%"
         }}
       >
-        {["AI Implementation", "Fixed-Scope Delivery", "Production Systems"].map((item) => (
+        {["Capture missed inquiries", "Faster follow-up", "Branson, Missouri"].map((item) => (
           <div
             key={item}
             style={{
@@ -119,13 +120,13 @@ export async function GET() {
               style={{
                 width: "8px",
                 height: "8px",
-                backgroundColor: "#FBBF24",
+                backgroundColor: "#147B90",
                 borderRadius: "50%"
               }}
             />
             <span
               style={{
-                color: "#fafaf9",
+                color: "#161D2D",
                 fontSize: "18px"
               }}
             >

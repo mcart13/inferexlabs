@@ -13,9 +13,9 @@ interface ContactProps {
 }
 
 const checklist = [
-  "Describe your biggest operational bottleneck",
-  "Share your current tech stack (ERP, CRM, data tools)",
-  "Walk away with a concrete AI roadmap"
+  "Show where inquiries or admin tasks get dropped",
+  "Pick one workflow worth fixing",
+  "Leave with a fixed-scope recommendation"
 ];
 
 export function Contact({ disableForm }: ContactProps) {
@@ -37,7 +37,7 @@ export function Contact({ disableForm }: ContactProps) {
               transition={{ duration: 0.6 }}
               className="font-mono text-xs uppercase tracking-widest text-amber mb-6 block"
             >
-              Get Started
+              Free Teardown
             </motion.span>
 
             <motion.h2
@@ -46,7 +46,7 @@ export function Contact({ disableForm }: ContactProps) {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="font-serif text-headline text-cream mb-6"
             >
-              Ready to put AI to work?
+              Want to find the leak?
             </motion.h2>
 
             <motion.p
@@ -55,8 +55,8 @@ export function Contact({ disableForm }: ContactProps) {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-lg text-muted-foreground leading-relaxed mb-10"
             >
-              Tell us about your biggest operational challenge. In 30 minutes, we'll map the AI
-              opportunity and show you what's realistically achievable.
+              Send the workflow that is wasting time or losing follow-up. If it is not worth
+              automating, I&apos;ll say so plainly in the response.
             </motion.p>
 
             {/* CTAs */}
@@ -66,19 +66,19 @@ export function Contact({ disableForm }: ContactProps) {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-col sm:flex-row gap-4 mb-12"
             >
-              <CalButton className="group flex items-center justify-center gap-2 bg-amber text-background hover:bg-cream font-mono text-xs uppercase tracking-wider h-14 px-8 rounded-none border-0">
-                <CalendarIcon size={16} color="hsl(0 0% 2%)" className="mr-2" />
-                Book Discovery Call
-                <ArrowRightIcon size={16} color="hsl(0 0% 2%)" className="ml-2" />
+              <CalButton className="group flex items-center justify-center gap-2 bg-amber text-amber-foreground hover:bg-amber-muted text-sm h-14 px-8 rounded-md border-0 transition-colors">
+                <CalendarIcon size={16} color="hsl(0 0% 100%)" className="mr-2" />
+                Book Workflow Teardown
+                <ArrowRightIcon size={16} color="hsl(0 0% 100%)" className="ml-2" />
               </CalButton>
               <ButtonLink
                 variant="outline"
                 href={`mailto:${config.contactEmail}`}
                 size="lg"
-                className="font-mono text-xs uppercase tracking-wider h-14 px-8 rounded-none border-border text-muted-foreground hover:text-cream hover:border-cream/30"
+                className="text-sm h-14 px-8 rounded-md border-border text-foreground hover:text-amber hover:border-amber/40"
               >
                 <MailFilledIcon size={16} className="mr-2 text-current" />
-                Email Us
+                Email
               </ButtonLink>
             </motion.div>
 
@@ -87,15 +87,15 @@ export function Contact({ disableForm }: ContactProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="p-6 bg-surface border border-border"
+              className="p-6 bg-surface border border-border rounded-lg"
             >
               <h3 className="font-mono text-xs uppercase tracking-widest text-amber mb-6">
-                Discovery Checklist
+                What the teardown covers
               </h3>
               <ul className="space-y-4">
                 {checklist.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <div className="h-6 w-6 bg-amber/10 flex items-center justify-center shrink-0 text-amber font-mono text-xs">
+                    <div className="h-6 w-6 bg-amber/10 rounded-md flex items-center justify-center shrink-0 text-amber font-mono text-xs">
                       {i + 1}
                     </div>
                     <span className="text-sm text-muted-foreground">{item}</span>
@@ -112,11 +112,11 @@ export function Contact({ disableForm }: ContactProps) {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="lg:col-span-6 lg:col-start-7"
           >
-            <div className="bg-surface border border-border p-8">
+            <div className="bg-surface border border-border rounded-lg p-8 shadow-sm">
               <div className="mb-8">
-                <h3 className="font-serif text-2xl text-cream mb-2">Request a Discovery Call</h3>
+                <h3 className="font-serif text-2xl text-cream mb-2">Request a Workflow Teardown</h3>
                 <p className="text-sm text-muted-foreground">
-                  Share your details and we'll reach out to discuss your AI opportunities.
+                  Share the business, the workflow, and what currently gets missed.
                 </p>
               </div>
 

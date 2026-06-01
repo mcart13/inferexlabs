@@ -1,12 +1,28 @@
 "use client";
 
-import { config } from "@/lib/config";
 import { ButtonLink } from "@/components/ui/button";
 import { CalButton } from "@/components/ui/cal-button";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  PhoneMissed,
+  MessageSquareText,
+  ListChecks,
+  BellRing,
+  Mail
+} from "lucide-react";
 import { useRef } from "react";
-import { PlugConnectedIcon, ChartBarIcon, GearIcon } from "@/components/ui/animated-icons";
+
+const channels = ["Missed Calls", "Web Forms", "Texts", "Email", "Reviews", "Booking Follow-Up"];
+
+const activity = [
+  { message: "New missed call detected", state: "incoming" as const, icon: PhoneMissed },
+  { message: "Text-back sent automatically", state: "done" as const, icon: MessageSquareText },
+  { message: "Inquiry captured in lead list", state: "done" as const, icon: ListChecks },
+  { message: "Follow-up reminder scheduled", state: "done" as const, icon: BellRing },
+  { message: "Owner digest updated", state: "done" as const, icon: Mail },
+  { message: "Awaiting next inquiry", state: "waiting" as const, icon: null }
+];
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -16,36 +32,25 @@ export function Hero() {
   });
 
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
-  const y = useTransform(scrollYProgress, [0, 0.5], [0, 50]);
-
-  const technologies = ["AWS", "GCP", "Azure", "Snowflake", "Databricks"];
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.97]);
+  const y = useTransform(scrollYProgress, [0, 0.5], [0, 40]);
 
   return (
     <section ref={containerRef} className="relative min-h-screen overflow-hidden bg-background">
-      {/* Background grid */}
-      <div className="absolute inset-0 bg-grid opacity-30" />
+      {/* Subtle background grid */}
+      <div className="absolute inset-0 bg-grid opacity-40" />
 
-      {/* Ambient glow */}
-      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-amber/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-amber/3 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* Decorative elements */}
-      <div className="absolute top-20 right-10 font-mono text-xs text-muted-foreground/30 hidden lg:block">
-        <div className="space-y-1">
-          <div>MODEL.READY</div>
-          <div>PIPELINE.ACTIVE</div>
-          <div className="text-amber/50">ROI.TRACKING</div>
-        </div>
-      </div>
+      {/* Soft ambient accents */}
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-amber/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] bg-amber/5 rounded-full blur-[130px] pointer-events-none" />
 
       <motion.div
         style={{ opacity, scale, y }}
-        className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-32 pb-20 lg:pt-48 lg:pb-32"
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-32 pb-20 lg:pt-44 lg:pb-28"
       >
         <div className="grid gap-16 lg:grid-cols-12 lg:items-center">
-          {/* Left Column: Editorial Typography */}
-          <div className="lg:col-span-7 space-y-10">
+          {/* Left Column */}
+          <div className="lg:col-span-7 space-y-9">
             {/* Status badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -54,21 +59,21 @@ export function Hero() {
               className="inline-flex items-center gap-3"
             >
               <span className="status-live font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Now accepting new clients
+                Now booking Branson businesses
               </span>
             </motion.div>
 
-            {/* Main headline - dramatic serif */}
-            <div className="space-y-4">
+            {/* Headline */}
+            <div className="space-y-5">
               <motion.h1
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1 }}
-                className="font-serif text-display-xl text-cream leading-[0.9] tracking-tight"
+                className="font-serif text-display-xl text-cream leading-[0.95] tracking-tight"
               >
-                AI that
+                More bookings.
                 <br />
-                <span className="text-gradient-amber">moves the needle.</span>
+                <span className="text-gradient-amber">Less follow-up chaos.</span>
               </motion.h1>
 
               <motion.p
@@ -77,10 +82,8 @@ export function Hero() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="text-xl md:text-2xl text-muted-foreground max-w-xl font-light leading-relaxed"
               >
-                We integrate AI into your operations to solve high-value business problems.
-                <span className="block mt-2 text-cream/80 font-normal">
-                  Real ROI. Fixed-scope delivery.
-                </span>
+                Simple automation systems for Branson businesses that miss calls, lose inquiries, or
+                spend too much time on repetitive admin.
               </motion.p>
             </div>
 
@@ -91,53 +94,47 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <CalButton className="group relative bg-amber text-background hover:bg-amber/90 font-mono text-sm uppercase tracking-wider h-14 px-8 rounded-none border-0 overflow-hidden">
-                <span className="relative z-10 flex items-center gap-2">
-                  Free 15-min AI Teardown
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-                <div className="absolute inset-0 bg-cream opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <CalButton className="group flex items-center justify-center gap-2 bg-amber text-amber-foreground hover:bg-amber-muted text-base h-14 px-8 rounded-md border-0 transition-colors">
+                Get a Free Workflow Teardown
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </CalButton>
               <ButtonLink
                 variant="outline"
                 href="#pricing"
                 size="lg"
-                className="font-mono text-sm uppercase tracking-wider h-14 px-8 rounded-none border-border text-muted-foreground hover:text-cream hover:border-cream/30 hover:bg-surface transition-all"
+                className="text-base h-14 px-8 rounded-md border-border text-foreground hover:text-amber hover:border-amber/40 hover:bg-surface-elevated transition-all"
               >
-                View pricing
+                See Local Pricing
               </ButtonLink>
             </motion.div>
 
-            {/* Tech stack */}
+            {/* Channels covered */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="pt-10 border-t border-border"
+              className="pt-8 border-t border-border"
             >
-              <div className="flex items-center gap-2 mb-4">
-                <PlugConnectedIcon size={16} className="text-amber" />
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  Built for production
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-x-8 gap-y-3">
-                {technologies.map((tool, i) => (
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-4">
+                We capture inquiries from
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {channels.map((channel, i) => (
                   <motion.span
-                    key={tool}
+                    key={channel}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.8 + i * 0.1 }}
-                    className="text-sm text-muted-foreground hover:text-cream transition-colors cursor-default"
+                    transition={{ duration: 0.4, delay: 0.8 + i * 0.08 }}
+                    className="px-3 py-1.5 bg-surface border border-border rounded-md text-sm text-muted-foreground"
                   >
-                    {tool}
+                    {channel}
                   </motion.span>
                 ))}
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Terminal-style visualization */}
+          {/* Right Column: live lead activity panel */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -145,58 +142,37 @@ export function Hero() {
             className="lg:col-span-5 relative"
           >
             <div className="relative">
-              {/* Terminal window */}
-              <div className="relative bg-surface border border-border overflow-hidden">
-                {/* Terminal header */}
-                <div className="flex items-center justify-between px-4 py-3 bg-surface-elevated border-b border-border">
+              <div className="relative bg-surface border border-border rounded-lg overflow-hidden shadow-sm">
+                {/* Panel header */}
+                <div className="flex items-center justify-between px-5 py-4 bg-surface-elevated border-b border-border">
                   <div className="flex items-center gap-2">
-                    <GearIcon size={16} className="text-amber" strokeWidth={1.5} />
-                    <span className="font-mono text-xs text-muted-foreground">
-                      inferex_pipeline.log
-                    </span>
+                    <span className="status-live" />
+                    <span className="text-sm font-medium text-cream">Live lead activity</span>
                   </div>
-                  <div className="flex gap-1.5">
-                    <div className="h-2.5 w-2.5 rounded-full bg-muted-foreground/20" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-muted-foreground/20" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-amber/60" />
-                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Today
+                  </span>
                 </div>
 
-                {/* Terminal content */}
-                <div className="p-6 font-mono text-sm space-y-4">
-                  {/* Log entries with staggered animation */}
+                {/* Activity feed */}
+                <div className="p-5 space-y-1">
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.8 }}
-                    className="space-y-3"
+                    className="space-y-1"
                   >
-                    <LogEntry time="09:14:22" status="info" message="New document batch received" />
-                    <LogEntry
-                      time="09:14:23"
-                      status="process"
-                      message="Running extraction pipeline..."
-                    />
-                    <LogEntry
-                      time="09:14:28"
-                      status="success"
-                      message="Data extracted → validating"
-                    />
-                    <LogEntry
-                      time="09:14:29"
-                      status="success"
-                      message="Validation passed → syncing ERP"
-                    />
-                    <LogEntry time="09:14:30" status="success" message="ERP sync complete" />
-                    <LogEntry time="09:14:31" status="waiting" message="Awaiting next batch..." />
+                    {activity.map((item, i) => (
+                      <motion.div
+                        key={item.message}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.9 + i * 0.18 }}
+                      >
+                        <ActivityRow {...item} />
+                      </motion.div>
+                    ))}
                   </motion.div>
-
-                  {/* Cursor blink */}
-                  <div className="flex items-center gap-2 pt-4 border-t border-border/50">
-                    <span className="text-amber">$</span>
-                    <span className="text-cream/60">_</span>
-                    <span className="w-2 h-4 bg-amber animate-blink" />
-                  </div>
                 </div>
               </div>
 
@@ -204,14 +180,11 @@ export function Hero() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2 }}
-                className="absolute -bottom-6 -left-6 bg-surface border border-amber/20 p-4 shadow-xl"
+                transition={{ delay: 1.4 }}
+                className="absolute -bottom-6 -left-6 bg-surface border border-amber/30 rounded-md p-4 shadow-md"
               >
-                <div className="flex items-center gap-2 mb-1">
-                  <ChartBarIcon size={14} className="text-amber" />
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-amber">
-                    Every Project
-                  </span>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-amber mb-1">
+                  Every Project
                 </div>
                 <div className="text-lg font-serif text-cream">Fixed Scope</div>
                 <div className="text-xs text-muted-foreground">No surprise invoices</div>
@@ -220,8 +193,8 @@ export function Hero() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.4 }}
-                className="absolute -top-4 -right-4 bg-surface border border-border p-3 shadow-xl"
+                transition={{ delay: 1.6 }}
+                className="absolute -top-4 -right-4 bg-surface border border-border rounded-md p-3 shadow-md"
               >
                 <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
                   Start with
@@ -239,34 +212,40 @@ export function Hero() {
   );
 }
 
-function LogEntry({
-  time,
-  status,
-  message
+function ActivityRow({
+  message,
+  state,
+  icon: Icon
 }: {
-  time: string;
-  status: "info" | "success" | "process" | "waiting";
   message: string;
+  state: "incoming" | "done" | "waiting";
+  icon: React.ComponentType<{ className?: string }> | null;
 }) {
-  const statusColors = {
-    info: "text-blue-400",
-    success: "text-emerald-400",
-    process: "text-amber",
-    waiting: "text-muted-foreground"
-  };
-
-  const statusIcons = {
-    info: "◆",
-    success: "✓",
-    process: "⟳",
-    waiting: "◌"
-  };
+  const indicator =
+    state === "done" ? (
+      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber/10 text-amber shrink-0">
+        {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
+      </span>
+    ) : state === "incoming" ? (
+      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber text-amber-foreground shrink-0">
+        {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
+      </span>
+    ) : (
+      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border text-muted-foreground shrink-0">
+        <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/50 animate-pulse" />
+      </span>
+    );
 
   return (
-    <div className="flex items-start gap-3 group">
-      <span className="text-muted-foreground/50 text-xs shrink-0">{time}</span>
-      <span className={`${statusColors[status]} shrink-0`}>{statusIcons[status]}</span>
-      <span className="text-cream/80 group-hover:text-cream transition-colors">{message}</span>
+    <div className="flex items-center gap-3 py-2 px-1 rounded-md">
+      {indicator}
+      <span
+        className={
+          state === "waiting" ? "text-sm text-muted-foreground italic" : "text-sm text-cream/90"
+        }
+      >
+        {message}
+      </span>
     </div>
   );
 }
