@@ -1,29 +1,34 @@
-// Brand colors matching Inferex Labs design system
+import { brand } from "../brand/brand";
 
+// Brand colors matching Inferex Labs design system
 export const colors = {
   // Core
-  background: "#050505", // hsl(0 0% 2%)
-  foreground: "#EDE8DF", // hsl(40 20% 95%)
+  background: brand.colors.background,
+  foreground: brand.colors.foreground,
 
   // Amber accent
-  amber: "#FFBF00", // hsl(45 100% 50%)
-  amberMuted: "#B38F00", // hsl(45 80% 35%)
+  amber: brand.colors.amber,
+  amberMuted: brand.colors.amberMuted,
 
   // Cream
-  cream: "#EDE8DF", // hsl(40 30% 92%)
+  cream: brand.colors.cream,
 
   // Surfaces
-  surface: "#0F0F0F", // hsl(0 0% 6%)
-  surfaceElevated: "#171717", // hsl(0 0% 9%)
+  surface: brand.colors.surface,
+  surfaceElevated: brand.colors.surfaceElevated,
 
   // Muted
-  muted: "#1F1F1F", // hsl(0 0% 12%)
-  mutedForeground: "#8C8C8C", // hsl(0 0% 55%)
+  muted: brand.colors.muted,
+  mutedForeground: brand.colors.mutedForeground,
 
   // Border
-  border: "#262626", // hsl(0 0% 15%)
+  border: brand.colors.border,
 
   // Semantic
-  errorRed: "#D93636", // hsl(0 72% 51%)
-  successGreen: "#16A34A" // hsl(142 76% 36%)
+  errorRed: brand.colors.error,
+  successGreen: brand.colors.success,
+
+  // Extended palette
+  gradientStart: brand.colors.gradientStart,
+  gradientEnd: brand.colors.gradientEnd
 } as const;
